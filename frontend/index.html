@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FarmIQ — Smart Farming Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- AUTH PAGES -->
+<div id="auth-wrapper" class="auth-wrapper">
+  <!-- Login -->
+  <div id="page-login" class="auth-page active">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="brand-icon"></div>
+        <span class="brand-name">FarmIQ</span>
+      </div>
+      <h1 class="auth-headline">Smart decisions for every harvest</h1>
+      <p class="auth-sub">AI-powered crop recommendations, real-time weather alerts, and live market prices — all in one place.</p>
+      <div class="auth-features">
+        <div class="af-item"><span class="af-dot green"></span>Crop recommendation engine</div>
+        <div class="af-item"><span class="af-dot amber"></span>Weather & pest alerts</div>
+        <div class="af-item"><span class="af-dot blue"></span>Live mandi prices</div>
+        <div class="af-item"><span class="af-dot teal"></span>Field & soil management</div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="auth-card-sub">Sign in to your FarmIQ account</p>
+        <div id="login-error" class="form-error hidden"></div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="login-email" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••"/>
+        </div>
+        <button class="btn-primary full" onclick="doLogin()">Sign In</button>
+        <p class="auth-switch">New farmer? <a href="#" onclick="showPage('page-register')">Create account</a></p>
+        <div class="demo-hint">
+          <strong>Demo:</strong> admin@farmiq.com / admin123
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register -->
+  <div id="page-register" class="auth-page">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="brand-icon"></div>
+        <span class="brand-name">FarmIQ</span>
+      </div>
+      <h1 class="auth-headline">Join 10,000+ farmers making smarter decisions</h1>
+      <p class="auth-sub">Get personalised crop advice based on your soil, weather, and local market conditions.</p>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2>Create account</h2>
+        <p class="auth-card-sub">Start farming smarter today</p>
+        <div id="register-error" class="form-error hidden"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Full name</label><input type="text" id="reg-name" placeholder="Ramesh Patil"/></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="reg-phone" placeholder="9876543210"/></div>
+        </div>
+        <div class="form-group"><label>Email address</label><input type="email" id="reg-email" placeholder="you@example.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="reg-password" placeholder="Min 6 characters"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Village</label><input type="text" id="reg-village" placeholder="Village name"/></div>
+          <div class="form-group"><label>District</label><input type="text" id="reg-district" placeholder="District"/></div>
+        </div>
+        <div class="form-group"><label>Total land (acres)</label><input type="number" id="reg-acres" placeholder="5" min="0" step="0.5"/></div>
+        <button class="btn-primary full" onclick="doRegister()">Create Account</button>
+        <p class="auth-switch">Already registered? <a href="#" onclick="showPage('page-login')">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app-shell" class="app-shell hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon sm"></div>
+      <span class="brand-name">FarmIQ</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="crops" onclick="navigate('crops')">
+        <svg viewBox="0 0 24 24"><path d="M12 22C12 22 3 17 3 9a9 9 0 0 1 18 0c0 8-9 13-9 13z"/><path d="M12 9v13"/></svg>
+        Crop Planner
+      </a>
+      <a href="#" class="nav-item" data-page="fields" onclick="navigate('fields')">
+        <svg viewBox="0 0 24 24"><polygon points="3,6 12,3 21,6 21,18 12,21 3,18"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+        My Fields
+      </a>
+      <a href="#" class="nav-item" data-page="weather" onclick="navigate('weather')">
+        <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        Weather & Alerts
+      </a>
+      <a href="#" class="nav-item" data-page="market" onclick="navigate('market')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Market Prices
+      </a>
+      <a href="#" class="nav-item" data-page="profile" onclick="navigate('profile')">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        My Profile
+      </a>
+      <a href="#" class="nav-item admin-only hidden" data-page="admin" onclick="navigate('admin')">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Admin Panel
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar" id="sidebar-avatar">R</div>
+        <div>
+          <div class="user-chip-name" id="sidebar-name">Loading...</div>
+          <div class="user-chip-role" id="sidebar-role">Farmer</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Sign out</button>
+    </div>
+  </aside>
+
+  <!-- Main content area -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbar-date"></span>
+        <div class="notification-bell" onclick="navigate('weather')">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot" id="notif-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <section id="page-dashboard" class="page active">
+      <div class="metrics-row" id="dash-metrics"></div>
+      <div class="dash-grid">
+        <div class="card" id="dash-weather-card">
+          <div class="card-header"><span class="card-title">7-Day Forecast</span></div>
+          <div class="weather-strip" id="dash-weather-strip"></div>
+        </div>
+        <div class="card" id="dash-alerts-card">
+          <div class="card-header"><span class="card-title">Active Alerts</span><a href="#" class="card-link" onclick="navigate('weather')">View all</a></div>
+          <div id="dash-alerts-list"></div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Top Crop Recommendations</span><a href="#" class="card-link" onclick="navigate('crops')">Plan crops</a></div>
+          <div id="dash-top-crops"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Market Snapshot</span><a href="#" class="card-link" onclick="navigate('market')">Full prices</a></div>
+          <div id="dash-market-snap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CROP PLANNER PAGE -->
+    <section id="page-crops" class="page">
+      <div class="page-header">
+        <div>
+          <h2>Crop Planner</h2>
+          <p class="page-sub">AI scores based on your soil, weather, and market data</p>
+        </div>
+        <button class="btn-primary" onclick="openRecommendModal()">Get Recommendations</button>
+      </div>
+      <div id="crops-grid" class="crops-grid"></div>
+    </section>
+
+    <!-- FIELDS PAGE -->
+    <section id="page-fields" class="page">
+      <div class="page-header">
+        <div>
+          <h2>My Fields</h2>
+          <p class="page-sub">Manage your farm plots, soil data and crop assignments</p>
+        </div>
+        <button class="btn-primary" onclick="openFieldModal()">+ Add Field</button>
+      </div>
+      <div class="metrics-row" id="fields-summary"></div>
+      <div id="fields-grid" class="fields-grid"></div>
+    </section>
+
+    <!-- WEATHER PAGE -->
+    <section id="page-weather" class="page">
+      <div class="page-header">
+        <div><h2>Weather & Alerts</h2><p class="page-sub">Forecasts and advisory for your region</p></div>
+      </div>
+      <div id="weather-current" class="weather-current-card"></div>
+      <div class="weather-forecast-row" id="weather-forecast"></div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="card-header"><span class="card-title">All Alerts</span></div>
+        <div id="all-alerts-list"></div>
+      </div>
+    </section>
+
+    <!-- MARKET PAGE -->
+    <section id="page-market" class="page">
+      <div class="page-header">
+        <div><h2>Market Prices</h2><p class="page-sub">Live mandi rates vs MSP — updated daily</p></div>
+      </div>
+      <div class="metrics-row" id="market-highlights"></div>
+      <div class="card" style="margin-top:1rem">
+        <div class="card-header"><span class="card-title">Mandi Prices — Vidarbha</span></div>
+        <div id="market-table-wrap"></div>
+      </div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="card-header"><span class="card-title">Profit Estimate / Acre (₹)</span></div>
+        <div style="position:relative;width:100%;height:260px;"><canvas id="profitChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- PROFILE PAGE -->
+    <section id="page-profile" class="page">
+      <div class="page-header"><div><h2>My Profile</h2><p class="page-sub">Manage your farmer account</p></div></div>
+      <div class="profile-grid">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Personal Information</span></div>
+          <div id="profile-error" class="form-error hidden"></div>
+          <div id="profile-success" class="form-success hidden"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Full name</label><input type="text" id="prof-name"/></div>
+            <div class="form-group"><label>Phone</label><input type="tel" id="prof-phone"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Village</label><input type="text" id="prof-village"/></div>
+            <div class="form-group"><label>District</label><input type="text" id="prof-district"/></div>
+          </div>
+          <div class="form-group"><label>Total land (acres)</label><input type="number" id="prof-acres" min="0" step="0.5"/></div>
+          <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Account Details</span></div>
+          <div id="prof-details"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PAGE -->
+    <section id="page-admin" class="page">
+      <div class="page-header"><div><h2>Admin Panel</h2><p class="page-sub">Platform management</p></div></div>
+      <div class="metrics-row" id="admin-metrics"></div>
+      <div class="admin-grid">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Recent Farmers</span></div>
+          <div id="admin-users-table"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Weather Alerts</span>
+            <button class="btn-sm" onclick="openAlertModal()">+ New Alert</button>
+          </div>
+          <div id="admin-alerts-list"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="card-header">
+          <span class="card-title">Market Prices Management</span>
+        </div>
+        <div id="admin-market-table"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODALS -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModals()">
+  <div onclick="event.stopPropagation()">
+
+    <!-- Add Field Modal -->
+    <div id="modal-field" class="modal hidden">
+      <div class="modal-header"><h3>Add New Field</h3><button class="modal-close" onclick="closeModals()">✕</button></div>
+      <div class="modal-body">
+        <div id="field-modal-error" class="form-error hidden"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Field name</label><input type="text" id="fm-name" placeholder="Field A"/></div>
+          <div class="form-group"><label>Area (acres)</label><input type="number" id="fm-acres" placeholder="2.5" min="0.1" step="0.1"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Soil type</label>
+            <select id="fm-soil">
+              <option value="">Select...</option>
+              <option>Black Cotton</option><option>Red Loam</option><option>Clay Loam</option>
+              <option>Sandy Loam</option><option>Alluvial</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Irrigation</label>
+            <select id="fm-irrigation">
+              <option value="">Select...</option>
+              <option>Rainfed</option><option>Drip</option><option>Sprinkler</option><option>Canal</option><option>Borewell</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Current crop (if any)</label><input type="text" id="fm-crop" placeholder="Soybean"/></div>
+        <div class="soil-section">
+          <div class="soil-section-title">Soil Test Data <span class="optional">(optional)</span></div>
+          <div class="form-row">
+            <div class="form-group"><label>pH</label><input type="number" id="fm-ph" placeholder="6.8" step="0.1" min="4" max="10"/></div>
+            <div class="form-group"><label>Nitrogen (kg/ha)</label><input type="number" id="fm-n" placeholder="30"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Phosphorus (kg/ha)</label><input type="number" id="fm-p" placeholder="40"/></div>
+            <div class="form-group"><label>Potassium (kg/ha)</label><input type="number" id="fm-k" placeholder="200"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Organic matter (%)</label><input type="number" id="fm-om" placeholder="0.8" step="0.1"/></div>
+            <div class="form-group"><label>Moisture (%)</label><input type="number" id="fm-moisture" placeholder="60"/></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn-primary" onclick="saveField()">Save Field</button>
+      </div>
+    </div>
+
+    <!-- Recommend Modal -->
+    <div id="modal-recommend" class="modal hidden">
+      <div class="modal-header"><h3>Get Crop Recommendations</h3><button class="modal-close" onclick="closeModals()">✕</button></div>
+      <div class="modal-body">
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:1rem;">Select a field to use its soil data, or get general recommendations.</p>
+        <div class="form-group">
+          <label>Select field (optional)</label>
+          <select id="rec-field-select"><option value="">General recommendation</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn-primary" onclick="runRecommendation()">Get Recommendations</button>
+      </div>
+    </div>
+
+    <!-- Alert Modal (Admin) -->
+    <div id="modal-alert" class="modal hidden">
+      <div class="modal-header"><h3>Create Weather Alert</h3><button class="modal-close" onclick="closeModals()">✕</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Title</label><input type="text" id="al-title" placeholder="Alert title"/></div>
+        <div class="form-group"><label>Message</label><textarea id="al-message" rows="3" placeholder="Detailed advisory message..."></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Severity</label>
+            <select id="al-severity">
+              <option value="info">Info</option><option value="success">Advisory</option>
+              <option value="warning">Warning</option><option value="critical">Critical</option>
+            </select>
+          </div>
+          <div class="form-group"><label>District</label><input type="text" id="al-district" placeholder="All Districts"/></div>
+        </div>
+        <div class="form-group"><label>Valid until</label><input type="date" id="al-valid"/></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn-primary" onclick="saveAlert()">Publish Alert</button>
+      </div>
+    </div>
+
+    <!-- Edit Market Modal (Admin) -->
+    <div id="modal-market" class="modal hidden">
+      <div class="modal-header"><h3 id="market-modal-title">Update Price</h3><button class="modal-close" onclick="closeModals()">✕</button></div>
+      <div class="modal-body">
+        <input type="hidden" id="mm-id"/>
+        <div class="form-row">
+          <div class="form-group"><label>MSP (₹/qtl)</label><input type="number" id="mm-msp"/></div>
+          <div class="form-group"><label>Market price (₹/qtl)</label><input type="number" id="mm-price"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Change (₹)</label><input type="number" id="mm-change"/></div>
+          <div class="form-group"><label>Demand</label>
+            <select id="mm-demand"><option>High</option><option>Medium</option><option>Low</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>Best mandi</label><input type="text" id="mm-mandi"/></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn-primary" onclick="saveMarketPrice()">Update Price</button>
+      </div>
+    </div>
+
+    <!-- Soil Data Modal -->
+    <div id="modal-soil" class="modal hidden">
+      <div class="modal-header">
+        <h3 id="soil-modal-title">Add Soil Data</h3>
+        <button class="modal-close" onclick="closeModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="sm-field-id"/>
+        <div id="soil-modal-error" class="form-error hidden"></div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem">Enter your latest soil test results for this field.</p>
+        <div class="form-row">
+          <div class="form-group"><label>pH <span style="color:var(--red)">*</span></label><input type="number" id="sm-ph" placeholder="6.8" step="0.1" min="4" max="10"/></div>
+          <div class="form-group"><label>Moisture (%)</label><input type="number" id="sm-moisture" placeholder="60" min="0" max="100"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Nitrogen (kg/ha)</label><input type="number" id="sm-n" placeholder="30"/></div>
+          <div class="form-group"><label>Phosphorus (kg/ha)</label><input type="number" id="sm-p" placeholder="40"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Potassium (kg/ha)</label><input type="number" id="sm-k" placeholder="200"/></div>
+          <div class="form-group"><label>Organic Matter (%)</label><input type="number" id="sm-om" placeholder="0.8" step="0.1"/></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn-primary" onclick="saveSoilData()">Save Soil Data</button>
+      </div>
+    </div>
+
+    <!-- Edit Field Modal -->
+    <div id="modal-edit-field" class="modal hidden">
+      <div class="modal-header">
+        <h3>Edit Field</h3>
+        <button class="modal-close" onclick="closeModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="ef-id"/>
+        <div id="edit-field-error" class="form-error hidden"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Field name</label><input type="text" id="ef-name"/></div>
+          <div class="form-group"><label>Area (acres)</label><input type="number" id="ef-acres" min="0.1" step="0.1"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Soil type</label>
+            <select id="ef-soil">
+              <option value="">Select...</option>
+              <option>Black Cotton</option><option>Red Loam</option><option>Clay Loam</option>
+              <option>Sandy Loam</option><option>Alluvial</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Irrigation</label>
+            <select id="ef-irrigation">
+              <option value="">Select...</option>
+              <option>Rainfed</option><option>Drip</option><option>Sprinkler</option>
+              <option>Canal</option><option>Borewell</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Current crop</label><input type="text" id="ef-crop" placeholder="e.g. Soybean"/></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn-primary" onclick="saveEditField()">Update Field</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
